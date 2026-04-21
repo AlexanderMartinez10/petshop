@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetJoy - Tu Mascota Feliz | Corrientes</title>
+    
+    <!-- CDNs -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00c1b3',
+                        'primary-dark': '#00a89c',
+                        dark: '#111827'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#f9fafb] transition-colors duration-300 dark:bg-[#0b0f1a] dark:text-white">
+
+    <!-- NAVBAR -->
+    <nav class="nav-glass fixed w-full z-50 transition-all duration-300 h-20 flex items-center dark:bg-dark/80 dark:border-white/10">
+        <div class="max-w-7xl mx-auto px-6 w-full flex items-center justify-between">
+            
+            <!-- LOGO SECRETO -->
+            <div onclick="handleLogoClick()" class="logo-container flex items-center gap-3">
+                <div class="logo-icon w-11 h-11 rounded-2xl flex items-center justify-center text-white text-xl">
+                    <i class="fa fa-paw"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight text-dark dark:text-white leading-none">PetJoy</h1>
+                    <p class="text-[10px] font-bold text-primary uppercase tracking-tighter">Corrientes • Pet Shop</p>
+                </div>
+            </div>
+
+            <!-- SEARCH (Desktop) -->
+            <div class="hidden md:flex flex-1 max-w-md mx-12">
+                <div class="relative w-full">
+                    <input id="search-input" onkeyup="searchProducts()" type="text" placeholder="Buscar productos, marcas..." 
+                        class="w-full bg-[#fafafa] dark:bg-[#fafafa]/5 border border-gray-100 dark:border-white/10 px-6 py-3 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all shadow-sm dark:text-white">
+                    <i class="fa fa-search absolute right-5 top-1/2 -translate-y-1/2 text-gray-300"></i>
+                </div>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="flex items-center gap-4 md:gap-6">
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" class="w-11 h-11 bg-[#fafafa] dark:bg-[#fafafa]/10 border border-gray-100 dark:border-white/10 rounded-2xl flex items-center justify-center text-dark dark:text-white hover:bg-gray-50 dark:hover:bg-[#fafafa]/20 transition-all shadow-sm">
+                    <i id="theme-icon" class="fa fa-moon"></i>
+                </button>
+
+                <!-- Admin Btn (Hidden initially) -->
+                <button id="admin-btn" onclick="openAdmin()" class="hidden bg-primary/10 text-primary font-bold px-6 py-2.5 rounded-2xl text-xs hover:bg-primary hover:text-white transition-all flex items-center gap-2">
+                    <i class="fa fa-cog"></i> PANEL ADMIN
+                </button>
+                
+                <div onclick="openCart()" class="relative cursor-pointer group">
+                    <div class="w-11 h-11 bg-[#fafafa] rounded-2xl flex items-center justify-center text-dark border border-gray-100 shadow-sm group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all">
+                        <i class="fa fa-shopping-bag"></i>
+                    </div>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="relative pt-28 pb-16 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 py-12">
+            <div class="hero-gradient rounded-[40px] p-12 md:p-20 relative overflow-hidden flex items-center min-h-[500px]">
+                <div class="relative z-10 max-w-2xl text-white">
+                    <span class="inline-block bg-[#fafafa]/20 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6 border border-white/30">Bienvenido a PetJoy</span>
+                    <h2 class="text-5xl md:text-7xl font-bold leading-[1.1] mb-6">Amamos a tus mascotas tanto como tú</h2>
+                    <p class="text-xl text-white/90 mb-10 font-light">Encuentra los mejores alimentos premium, accesorios exclusivos y todo lo necesario para que tu mascota sea la más feliz de Corrientes.</p>
+                    <div class="flex gap-4">
+                        <a href="#productos" class="bg-[#fafafa] text-primary font-bold px-10 py-5 rounded-3xl hover:shadow-xl transition-all flex items-center gap-2">
+                            Comprar ahora <i class="fa fa-arrow-right"></i>
+                        </a>
+                        <a href="https://wa.me/5493794123456" target="_blank" class="bg-primary-dark text-white font-bold px-10 py-5 rounded-3xl border border-white/20 hover:bg-[#fafafa] hover:text-primary transition-all flex items-center gap-2">
+                            <i class="fa fa-whatsapp"></i> Contactar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PUBLICIDADES DINÁMICAS -->
+    <section id="ads-section" class="max-w-7xl mx-auto px-6 pb-16 hidden">
+        <div class="flex items-center gap-3 mb-8">
+            <h3 class="text-2xl font-bold">Destacados para ti</h3>
+            <div class="h-px flex-1 bg-gray-200"></div>
+        </div>
+        <div id="ads-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="productos" class="max-w-7xl mx-auto px-6 pb-20">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+            <div>
+                <h3 class="text-3xl font-bold mb-2">Nuestro Catálogo</h3>
+                <p class="text-gray-500 font-medium">Calidad seleccionada para caninos, felinos y más.</p>
+            </div>
+            <div id="category-list" class="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-hide dark:text-gray-300">
+                <!-- Categorías via JS -->
+            </div>
+        </div>
+        
+        <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 md:gap-8">
+            <!-- Productos via JS -->
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="max-w-7xl mx-auto px-6 pb-20">
+        <div class="bg-dark dark:bg-black/40 dark:border dark:border-white/5 rounded-[40px] overflow-hidden grid grid-cols-1 lg:grid-cols-2">
+            <div class="p-12 md:p-20 text-white">
+                <h3 class="text-4xl font-bold mb-8">¡Visítanos pronto!</h3>
+                <p class="text-gray-400 mb-12 text-lg">Estamos en el corazón de Corrientes, listos para asesorarte con la mejor onda y productos de primera.</p>
+                
+                <div class="space-y-8">
+                    <div class="flex gap-5">
+                        <div class="w-14 h-14 bg-[#fafafa]/10 rounded-2xl flex items-center justify-center text-primary text-2xl border border-white/10">
+                            <i class="fa fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-lg">Ubicación</p>
+                            <p class="text-gray-400">Av. Libertad 2345, Corrientes, Argentina</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-5">
+                        <div class="w-14 h-14 bg-[#fafafa]/10 rounded-2xl flex items-center justify-center text-primary text-2xl border border-white/10">
+                            <i class="fa fa-instagram"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-lg">Instagram</p>
+                            <a href="https://instagram.com/petjoy.corrientes" target="_blank" class="text-gray-400 hover:text-primary transition-colors">@petjoy.corrientes</a>
+                        </div>
+                    </div>
+                    <div class="flex gap-5">
+                        <div class="w-14 h-14 bg-[#fafafa]/10 rounded-2xl flex items-center justify-center text-primary text-2xl border border-white/10">
+                            <i class="fa fa-envelope"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-lg">Email</p>
+                            <a href="mailto:hola@petjoy.com.ar" class="text-gray-400 hover:text-primary transition-colors">hola@petjoy.com.ar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="min-h-[400px]">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3540.0!2d-58.8!3d-27.47!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94450c0c0c0c0c0c%3A0x8f0f0f0f0f0f0f0f!2sCorrientes%2C%20Argentina!5e0!3m2!1ses!2sar!4v1713650000000" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="max-w-7xl mx-auto px-6 py-10 border-t border-gray-100 dark:border-white/10 text-center">
+        <p class="text-gray-400 text-sm font-medium">© 2026 PetJoy Pet Shop • Hecho con ❤️ para tus mejores amigos.</p>
+    </footer>
+
+    <!-- MODAL LOGIN ADMIN -->
+    <div id="login-modal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="bg-[#fafafa] dark:bg-dark w-full max-w-md rounded-[32px] overflow-hidden shadow-2xl animate-fade p-10 dark:border dark:border-white/10">
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-primary/10 text-primary rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4">
+                    <i class="fa fa-lock"></i>
+                </div>
+                <h2 class="text-2xl font-bold dark:text-white">Acceso Restringido</h2>
+                <p class="text-gray-500 text-sm">Ingresa tus credenciales para continuar</p>
+            </div>
+            
+            <div class="space-y-5">
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 px-1">Usuario</label>
+                    <input id="login-user" type="text" placeholder="Ej: admin" 
+                        class="w-full bg-gray-50 dark:bg-[#fafafa]/5 border border-transparent focus:border-primary/30 px-6 py-4 rounded-2xl outline-none transition-all dark:text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 px-1">Contraseña</label>
+                    <input id="login-pass" type="password" placeholder="••••••••" 
+                        class="w-full bg-gray-50 dark:bg-[#fafafa]/5 border border-transparent focus:border-primary/30 px-6 py-4 rounded-2xl outline-none transition-all dark:text-white">
+                </div>
+                <button onclick="attemptLogin()" class="w-full bg-primary text-white font-bold py-5 rounded-2xl shadow-lg hover:shadow-primary/20 active:scale-95 transition-all mt-4">
+                    ENTRAR AL PANEL
+                </button>
+                <button onclick="closeLogin()" class="w-full text-gray-400 text-xs font-bold py-2 hover:text-gray-600 dark:hover:text-white transition-colors">
+                    CANCELAR
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ADMIN -->
+    <div id="admin-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-[#fafafa] dark:bg-dark w-full max-w-4xl rounded-[32px] max-h-[90vh] overflow-hidden flex flex-col shadow-2xl animate-fade dark:border dark:border-white/10">
+            <div class="p-8 border-b dark:border-white/10 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <i class="fa fa-cog text-primary text-2xl"></i>
+                    <h2 class="text-2xl font-bold dark:text-white">Panel de Administración</h2>
+                </div>
+                <button onclick="closeAdmin()" class="w-10 h-10 rounded-full hover:bg-gray-100 dark:hover:bg-[#fafafa]/10 flex items-center justify-center transition-colors">
+                    <i class="fa fa-times text-gray-400"></i>
+                </button>
+            </div>
+            <div class="flex border-b dark:border-white/10 bg-gray-50/50 dark:bg-[#fafafa]/5">
+                <button id="tab-products" onclick="switchAdminTab('products')" class="tab-btn active flex-1 dark:text-gray-400">Productos</button>
+                <button id="tab-categories" onclick="switchAdminTab('categories')" class="tab-btn flex-1 dark:text-gray-400">Categorías</button>
+                <button id="tab-brands" onclick="switchAdminTab('brands')" class="tab-btn flex-1 dark:text-gray-400">Marcas</button>
+                <button id="tab-ads" onclick="switchAdminTab('ads')" class="tab-btn flex-1 dark:text-gray-400">Anuncios</button>
+            </div>
+            <div id="admin-tab-content" class="p-8 overflow-y-auto flex-1">
+                <!-- Contenido dinámico via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- DRAWER CARRITO -->
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#fafafa] dark:bg-dark z-[101] shadow-2xl translate-x-full transition-transform duration-500 flex flex-col dark:border-l dark:border-white/10">
+        <div class="p-8 border-b dark:border-white/10 flex justify-between items-center">
+            <h2 class="text-2xl font-bold dark:text-white">Tu Pedido 🛒</h2>
+            <button onclick="closeCart()" class="w-10 h-10 rounded-full hover:bg-gray-100 dark:hover:bg-[#fafafa]/10 flex items-center justify-center transition-colors">
+                <i class="fa fa-arrow-right text-gray-400"></i>
+            </button>
+        </div>
+        <div id="cart-items" class="p-8 flex-1 overflow-y-auto scrollbar-hide">
+            <!-- Carrito via JS -->
+        </div>
+        <div class="p-8 border-t dark:border-white/10 bg-gray-50 dark:bg-[#fafafa]/5">
+            <div class="flex items-center justify-between mb-8">
+                <span class="text-gray-500 dark:text-gray-400 font-bold uppercase tracking-widest text-xs">Total a pagar</span>
+                <span id="cart-total" class="text-3xl font-bold text-black dark:text-white">$0</span>
+            </div>
+            <button onclick="finishPurchase()" class="w-full bg-black text-white font-bold py-5 rounded-[24px] flex items-center justify-center gap-3 hover:bg-primary transition-all shadow-lg active:scale-95">
+                <i class="fa fa-whatsapp text-xl"></i> FINALIZAR COMPRA
+            </button>
+        </div>
+    </div>
+
+    <!-- TOASTS -->
+    <div id="toast-container" class="fixed bottom-8 right-8 z-[200] flex flex-col gap-4"></div>
+
+    <!-- MARCA DE AGUA -->
+    <div class="watermark">
+        Derechos de creador: MTZ Programdor web | Contacto: ale.mcap1234@gmail.com
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

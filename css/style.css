@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #00c1b3;
+    --primary-dark: #00a89c;
+    --primary-light: #e6f9f8;
+    --secondary: #f39c12;
+    --dark: #111827;
+    --gray-light: #f1f5f9;  /* Gris más suave */
+    --off-white: #fafafa;   /* Blanco roto para evitar brillo excesivo */
+    --glass: rgba(255, 255, 255, 0.7);
+    --shadow-premium: 0 15px 30px -10px rgba(0, 0, 0, 0.04), 0 5px 15px -5px rgba(0, 0, 0, 0.01);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--gray-light);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+/* Glassmorphism Navbar */
+.nav-glass {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideRight {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-soft {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.animate-fade {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slide {
+    animation: slideRight 0.5s ease-out forwards;
+}
+
+/* Logo Effects */
+.logo-container {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.logo-container:active {
+    transform: scale(0.95);
+}
+
+.logo-icon {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    box-shadow: 0 4px 15px rgba(0, 193, 179, 0.3);
+}
+
+/* Product Cards */
+.product-card {
+    background: white;
+    border-radius: 24px;
+    padding: 16px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-premium);
+    border-color: var(--primary-light);
+}
+
+.product-image-container {
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 1/1;
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.1);
+}
+
+/* Admin Panel Tabs */
+.tab-btn {
+    position: relative;
+    padding: 12px 24px;
+    font-weight: 500;
+    color: #6b7280;
+    transition: color 0.3s;
+}
+
+.tab-btn.active {
+    color: var(--primary);
+}
+
+.tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: var(--primary);
+    transition: all 0.3s;
+    transform: translateX(-50%);
+}
+
+.tab-btn.active::after {
+    width: 80%;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+/* Category Pills */
+.category-pill {
+    padding: 8px 20px;
+    border-radius: 50px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    color: #4b5563;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.category-pill:hover, .category-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 193, 179, 0.2);
+}
+
+/* Hero Section */
+.hero-gradient {
+    background: linear-gradient(135deg, rgba(0, 193, 179, 0.9), rgba(0, 168, 156, 0.9)), url('../img/hero.png');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Cart Styles */
+.cart-drawer {
+    box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+}
+
+.qty-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f4f6;
+    transition: all 0.2s;
+}
+
+.qty-btn:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+#toast-container {
+    perspective: 1000px;
+}
+
+.toast-animate {
+    animation: toastIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+@keyframes toastIn {
+    from { opacity: 0; transform: translateY(100px) rotateX(-90deg); }
+    to { opacity: 1; transform: translateY(0) rotateX(0); }
+}
+
+/* Marca de Agua */
+.watermark {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 90;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(4px);
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(17, 24, 39, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    writing-mode: horizontal-tb;
+    user-select: none;
+    transition: opacity 0.3s;
+}
+
+@media (max-width: 768px) {
+    .watermark {
+        bottom: 10px;
+        left: 10px;
+        font-size: 8px;
+        padding: 6px 12px;
+    }
+}
+
+.dark .watermark {
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.05);
+}
